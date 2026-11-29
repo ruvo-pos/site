@@ -1229,8 +1229,10 @@ h2 { font-size: var(--fs-h2); font-weight: 600; line-height: 1.07; letter-spacin
 .calc-k { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; min-height: 24px; color: var(--ink-3); font-size: 13px; font-weight: 600; letter-spacing: 0; }
 .calc-in .calc-k:not(:first-child) { margin-top: 16px; }
 .stp { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 46px; }
-.stp label { min-width: 0; font-size: 16px; line-height: 1.3; }
-.stp label small { display: block; color: var(--ink-3); font-size: 12px; }
+.stp label { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; min-width: 0; font-size: 16px; line-height: 1.3; }
+/* (29 November, the owner: «Надо исправить») «1 в цене» — a quiet tag on the label's own line, not a line under it: every
+   row's words stay level with the module beside it */
+.stp-tag { padding: 1px 8px; border-radius: 999px; background: var(--surface); color: var(--ink-2); font-size: 12px; font-weight: 500; line-height: 1.5; white-space: nowrap; }
 .stp-ctl { flex: none; display: inline-flex; align-items: center; gap: 4px; }
 .stp-ctl button { width: 34px; height: 34px; border: 0; border-radius: 50%; background: var(--fill); color: var(--ink); font: inherit; font-size: 19px; line-height: 1; cursor: pointer; }
 .stp-ctl button:hover { background: var(--fill-2); }
@@ -1248,7 +1250,9 @@ h2 { font-size: var(--fs-h2); font-weight: 600; line-height: 1.07; letter-spacin
 .mod input:focus-visible ~ .mod-box { outline: 2px solid var(--accent); outline-offset: 2px; }
 .mod-n { min-width: 0; font-size: 16px; line-height: 1.3; }
 .mod-n small { display: block; color: var(--ink-3); font-size: 12px; }
-.mod-p { color: var(--ink-3); font-size: 14px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.mod-p { color: var(--ink-3); font-size: 14px; font-variant-numeric: tabular-nums; white-space: nowrap; text-align: right; }
+/* what the price is for (the Telegram report: per company) — under the price, so the name keeps its one line */
+.mod-p small { display: block; font-size: 12px; line-height: 1.3; }
 .calc-out { padding-left: var(--col); border-left: 1px solid var(--line); }
 @media (min-width: 641px) { .calc-out { position: sticky; top: 76px; } }
 .calc-tots { display: grid; gap: 24px; }
@@ -1264,6 +1268,9 @@ h2 { font-size: var(--fs-h2); font-weight: 600; line-height: 1.07; letter-spacin
    rhythm — every row 52 px, 8 px apart, «Licence u svakom objektu» standing in a row's place over its steppers — so each
    module is level with a row at its left (the sixth with «Kiosci») and the two columns end on one line */
 @media (min-width: 1101px) {
+  /* (29 November) the rows' column a little wider, the sums' a little narrower: «Kitchen screens» with its «1 included» and
+     «Устройств официантов» keep one line from 1101 px on */
+  .calc-grid { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr) minmax(0, 0.85fr); }
   .stp, .mod { min-height: 52px; }
   .calc-in .calc-k:not(:first-child) { min-height: 52px; margin-top: 0; align-items: flex-end; }
 }

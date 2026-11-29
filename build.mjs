@@ -898,9 +898,14 @@ ${gs.map(group).join('\n')}
   // the example setups (café, restaurant, a group) are the calculator's presets: one press fills it in
   const presets = `<div class="calc-presets" role="group" aria-label="${esc(p.presets)}"><span class="calc-presets-k">${esc(p.presets)}:</span>${p.bills.map(([name], i) => `<button type="button" class="chip" data-preset="${i}" aria-pressed="${i === 0}">${esc(name)}</button>`).join('')}</div>`;
   // a row of the calculator: the name (with «1 included» where a venue includes one) and − value +
-  const stepper = (id, label, min, max, value, hint = '') => `<div class="stp"><label for="c-${id}">${esc(label)}${hint ? ` <small>${esc(hint)}</small>` : ''}</label><span class="stp-ctl"><button type="button" data-d="-1" aria-label="${esc(c.less)}: ${esc(label)}">−</button><input id="c-${id}" type="number" inputmode="numeric" min="${min}" max="${max}" step="1" value="${value}"><button type="button" data-d="1" aria-label="${esc(c.more)}: ${esc(label)}">+</button></span></div>`;
-  const modNote = { telegram: c.perCompany, motivation: c.withShifts };
-  const mod = (m) => `<label class="mod"><input type="checkbox" value="${m}"><span class="mod-box" aria-hidden="true"></span><span class="mod-n">${esc(c.mods[m])}${modNote[m] ? ` <small>${esc(modNote[m])}</small>` : ''}</span><span class="mod-p">${num(PRICES.modules[m])}${m === 'site' ? ` + ${PRICES.sitePct}%` : ''}</span></label>`;
+  // (29 November, the owner: «Надо исправить» — a label with «1 в цене» under it stood higher than the module beside it)
+  // what comes with the price is a tag on the label's own line, so every row's words keep one line with the modules'
+  const stepper = (id, label, min, max, value, hint = '', aria = label) => `<div class="stp"><label for="c-${id}"><span>${esc(label)}</span>${hint ? `<span class="stp-tag">${esc(hint)}</span>` : ''}</label><span class="stp-ctl"><button type="button" data-d="-1" aria-label="${esc(c.less)}: ${esc(aria)}">−</button><input id="c-${id}"${aria !== label ? ` aria-label="${esc(aria)}"` : ''} type="number" inputmode="numeric" min="${min}" max="${max}" step="1" value="${value}"><button type="button" data-d="1" aria-label="${esc(c.more)}: ${esc(aria)}">+</button></span></div>`;
+  // under the name — what the module is (motivation: with shifts and pay); under the price — what the price is for (the
+  // Telegram report: per company), so the name keeps one line, level with the row at its left
+  const modNote = { motivation: c.withShifts };
+  const priceNote = { telegram: c.perCompany };
+  const mod = (m) => `<label class="mod"><input type="checkbox" value="${m}"><span class="mod-box" aria-hidden="true"></span><span class="mod-n">${esc(c.mods[m])}${modNote[m] ? ` <small>${esc(modNote[m])}</small>` : ''}</span><span class="mod-p">${num(PRICES.modules[m])}${m === 'site' ? ` + ${PRICES.sitePct}%` : ''}${priceNote[m] ? `<small>${esc(priceNote[m])}</small>` : ''}</span></label>`;
   // what the calculator counts with: the price list, the names of its lines and the presets; «<» never ends the script
   const data = JSON.stringify({ ...PRICES, locale: LOCALE[lang], lines: c.lines, sitePlus: c.sitePlus, mods: CALC_MODS, presets: p.bills.map(([, s]) => s) }).replace(/</g, '\\u003c');
   const half = Math.ceil(p.faq.length / 2);
@@ -924,7 +929,7 @@ ${table(p.groups.slice(2))}
 <div class="calc-card"><div class="calc-grid">
 <div class="calc-col calc-in">
 <p class="calc-k">${esc(c.venuesTitle)}</p>
-${stepper('venues', c.venues, 1, 50, 1)}
+${stepper('venues', c.venues, 1, 50, 1, '', c.venuesAria)}
 <p class="calc-k">${esc(c.perVenue)}</p>
 ${stepper('ipad', c.ipad, 1, 10, 1, c.included)}
 ${stepper('kds', c.kds, 0, 10, 1, c.included)}

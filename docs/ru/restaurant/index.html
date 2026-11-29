@@ -1074,8 +1074,8 @@ font-family: var(--font-app); font-size: 15px; font-weight: 600; line-height: 1.
 .calc-k { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; min-height: 24px; color: var(--ink-3); font-size: 13px; font-weight: 600; letter-spacing: 0; }
 .calc-in .calc-k:not(:first-child) { margin-top: 16px; }
 .stp { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 46px; }
-.stp label { min-width: 0; font-size: 16px; line-height: 1.3; }
-.stp label small { display: block; color: var(--ink-3); font-size: 12px; }
+.stp label { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; min-width: 0; font-size: 16px; line-height: 1.3; }
+.stp-tag { padding: 1px 8px; border-radius: 999px; background: var(--surface); color: var(--ink-2); font-size: 12px; font-weight: 500; line-height: 1.5; white-space: nowrap; }
 .stp-ctl { flex: none; display: inline-flex; align-items: center; gap: 4px; }
 .stp-ctl button { width: 34px; height: 34px; border: 0; border-radius: 50%; background: var(--fill); color: var(--ink); font: inherit; font-size: 19px; line-height: 1; cursor: pointer; }
 .stp-ctl button:hover { background: var(--fill-2); }
@@ -1093,7 +1093,8 @@ font-family: var(--font-app); font-size: 15px; font-weight: 600; line-height: 1.
 .mod input:focus-visible ~ .mod-box { outline: 2px solid var(--accent); outline-offset: 2px; }
 .mod-n { min-width: 0; font-size: 16px; line-height: 1.3; }
 .mod-n small { display: block; color: var(--ink-3); font-size: 12px; }
-.mod-p { color: var(--ink-3); font-size: 14px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.mod-p { color: var(--ink-3); font-size: 14px; font-variant-numeric: tabular-nums; white-space: nowrap; text-align: right; }
+.mod-p small { display: block; font-size: 12px; line-height: 1.3; }
 .calc-out { padding-left: var(--col); border-left: 1px solid var(--line); }
 @media (min-width: 641px) { .calc-out { position: sticky; top: 76px; } }
 .calc-tots { display: grid; gap: 24px; }
@@ -1105,6 +1106,7 @@ font-family: var(--font-app); font-size: 15px; font-weight: 600; line-height: 1.
 .calc-lines li span:last-child { color: var(--ink); font-weight: 600; white-space: nowrap; }
 .calc-pct { margin-top: 10px; color: var(--ink-2); font-size: 14px; }
 @media (min-width: 1101px) {
+.calc-grid { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr) minmax(0, 0.85fr); }
 .stp, .mod { min-height: 52px; }
 .calc-in .calc-k:not(:first-child) { min-height: 52px; margin-top: 0; align-items: flex-end; }
 }
@@ -1609,14 +1611,14 @@ background: var(--surface); color: var(--ink); font: inherit; font-size: 17px;
 <div class="calc-card"><div class="calc-grid">
 <div class="calc-col calc-in">
 <p class="calc-k">Заведения</p>
-<div class="stp"><label for="c-venues">Заведений</label><span class="stp-ctl"><button type="button" data-d="-1" aria-label="Меньше: Заведений">−</button><input id="c-venues" type="number" inputmode="numeric" min="1" max="50" step="1" value="1"><button type="button" data-d="1" aria-label="Больше: Заведений">+</button></span></div>
+<div class="stp"><label for="c-venues"><span>Сколько</span></label><span class="stp-ctl"><button type="button" data-d="-1" aria-label="Меньше: Число заведений">−</button><input id="c-venues" aria-label="Число заведений" type="number" inputmode="numeric" min="1" max="50" step="1" value="1"><button type="button" data-d="1" aria-label="Больше: Число заведений">+</button></span></div>
 <p class="calc-k">Лицензии в каждом заведении</p>
-<div class="stp"><label for="c-ipad">Фронтов <small>1 в цене</small></label><span class="stp-ctl"><button type="button" data-d="-1" aria-label="Меньше: Фронтов">−</button><input id="c-ipad" type="number" inputmode="numeric" min="1" max="10" step="1" value="1"><button type="button" data-d="1" aria-label="Больше: Фронтов">+</button></span></div>
-<div class="stp"><label for="c-kds">Экранов кухни <small>1 в цене</small></label><span class="stp-ctl"><button type="button" data-d="-1" aria-label="Меньше: Экранов кухни">−</button><input id="c-kds" type="number" inputmode="numeric" min="0" max="10" step="1" value="1"><button type="button" data-d="1" aria-label="Больше: Экранов кухни">+</button></span></div>
-<div class="stp"><label for="c-iphone">Устройств официантов</label><span class="stp-ctl"><button type="button" data-d="-1" aria-label="Меньше: Устройств официантов">−</button><input id="c-iphone" type="number" inputmode="numeric" min="0" max="30" step="1" value="0"><button type="button" data-d="1" aria-label="Больше: Устройств официантов">+</button></span></div>
-<div class="stp"><label for="c-kiosk">Киосков</label><span class="stp-ctl"><button type="button" data-d="-1" aria-label="Меньше: Киосков">−</button><input id="c-kiosk" type="number" inputmode="numeric" min="0" max="10" step="1" value="0"><button type="button" data-d="1" aria-label="Больше: Киосков">+</button></span></div>
+<div class="stp"><label for="c-ipad"><span>Фронтов</span><span class="stp-tag">1 в цене</span></label><span class="stp-ctl"><button type="button" data-d="-1" aria-label="Меньше: Фронтов">−</button><input id="c-ipad" type="number" inputmode="numeric" min="1" max="10" step="1" value="1"><button type="button" data-d="1" aria-label="Больше: Фронтов">+</button></span></div>
+<div class="stp"><label for="c-kds"><span>Экранов кухни</span><span class="stp-tag">1 в цене</span></label><span class="stp-ctl"><button type="button" data-d="-1" aria-label="Меньше: Экранов кухни">−</button><input id="c-kds" type="number" inputmode="numeric" min="0" max="10" step="1" value="1"><button type="button" data-d="1" aria-label="Больше: Экранов кухни">+</button></span></div>
+<div class="stp"><label for="c-iphone"><span>Устройств официантов</span></label><span class="stp-ctl"><button type="button" data-d="-1" aria-label="Меньше: Устройств официантов">−</button><input id="c-iphone" type="number" inputmode="numeric" min="0" max="30" step="1" value="0"><button type="button" data-d="1" aria-label="Больше: Устройств официантов">+</button></span></div>
+<div class="stp"><label for="c-kiosk"><span>Киосков</span></label><span class="stp-ctl"><button type="button" data-d="-1" aria-label="Меньше: Киосков">−</button><input id="c-kiosk" type="number" inputmode="numeric" min="0" max="10" step="1" value="0"><button type="button" data-d="1" aria-label="Больше: Киосков">+</button></span></div>
 </div>
-<fieldset class="calc-col calc-mods"><legend class="calc-k">Модули</legend><div class="mod-list"><label class="mod"><input type="checkbox" value="site"><span class="mod-box" aria-hidden="true"></span><span class="mod-n">Сайт заказов</span><span class="mod-p">5 000 + 3%</span></label><label class="mod"><input type="checkbox" value="motivation"><span class="mod-box" aria-hidden="true"></span><span class="mod-n">Мотивация команды <small>со сменами и зарплатой</small></span><span class="mod-p">3 000</span></label><label class="mod"><input type="checkbox" value="shifts"><span class="mod-box" aria-hidden="true"></span><span class="mod-n">Смены и зарплата</span><span class="mod-p">1 500</span></label><label class="mod"><input type="checkbox" value="ips"><span class="mod-box" aria-hidden="true"></span><span class="mod-n">Оплата по QR (IPS)</span><span class="mod-p">1 000</span></label><label class="mod"><input type="checkbox" value="terminal"><span class="mod-box" aria-hidden="true"></span><span class="mod-n">Банковский терминал</span><span class="mod-p">1 000</span></label><label class="mod"><input type="checkbox" value="telegram"><span class="mod-box" aria-hidden="true"></span><span class="mod-n">Отчёт в Telegram <small>на компанию</small></span><span class="mod-p">500</span></label></div></fieldset>
+<fieldset class="calc-col calc-mods"><legend class="calc-k">Модули</legend><div class="mod-list"><label class="mod"><input type="checkbox" value="site"><span class="mod-box" aria-hidden="true"></span><span class="mod-n">Сайт заказов</span><span class="mod-p">5 000 + 3%</span></label><label class="mod"><input type="checkbox" value="motivation"><span class="mod-box" aria-hidden="true"></span><span class="mod-n">Мотивация команды <small>со сменами и зарплатой</small></span><span class="mod-p">3 000</span></label><label class="mod"><input type="checkbox" value="shifts"><span class="mod-box" aria-hidden="true"></span><span class="mod-n">Смены и зарплата</span><span class="mod-p">1 500</span></label><label class="mod"><input type="checkbox" value="ips"><span class="mod-box" aria-hidden="true"></span><span class="mod-n">Оплата по QR (IPS)</span><span class="mod-p">1 000</span></label><label class="mod"><input type="checkbox" value="terminal"><span class="mod-box" aria-hidden="true"></span><span class="mod-n">Банковский терминал</span><span class="mod-p">1 000</span></label><label class="mod"><input type="checkbox" value="telegram"><span class="mod-box" aria-hidden="true"></span><span class="mod-n">Отчёт в Telegram</span><span class="mod-p">500<small>на компанию</small></span></label></div></fieldset>
 <div class="calc-col calc-out">
 <div class="calc-tots" aria-live="polite">
 <div class="calc-tot"><p class="calc-k">В месяц</p><p class="calc-total"><span data-o="month">6 500</span><small>RSD</small></p></div>

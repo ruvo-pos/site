@@ -575,7 +575,7 @@ const PRICING = {
       ['Kada se isplati motivacija tima?', 'Kad konobari prodaju više. Primer: četiri konobara prodaju po jedan desert od 600 RSD više u svakoj smeni — za mesec to je preko 50 000 RSD prometa, a modul košta 3 000 RSD. Radi uz „Smene i plate”: nagrade ulaze u platu.'],
     ],
     calc: {
-      title: 'Izračunajte cenu', venuesTitle: 'Objekti', venues: 'Objekata', perVenue: 'Licence u svakom objektu', included: '1 u ceni',
+      title: 'Izračunajte cenu', venuesTitle: 'Objekti', venues: 'Koliko', venuesAria: 'Broj objekata', perVenue: 'Licence u svakom objektu', included: '1 u ceni',
       ipad: 'Terminali sale', kds: 'Ekrani kuhinje', iphone: 'Uređaji konobara', kiosk: 'Kiosci',
       modsTitle: 'Moduli', mods: { site: 'Sajt za porudžbine', motivation: 'Motivacija tima', shifts: 'Smene i plate', ips: 'IPS QR plaćanje', terminal: 'Bankovni terminal', telegram: 'Izveštaj u Telegramu' }, perCompany: 'za firmu',
       withShifts: 'sa smenama i platama', sitePlus: '+ 3% od porudžbina sa sajta',
@@ -635,7 +635,7 @@ const PRICING = {
       ['When does team motivation pay off?', 'When the waiters sell more. Say four waiters each sell one more 600 RSD dessert every shift — over a month that is more than 50 000 RSD in sales, and the module costs 3 000 RSD. It works with “Shifts and pay”: the prizes go into the pay.'],
     ],
     calc: {
-      title: 'Work out your price', venuesTitle: 'Venues', venues: 'Venues', perVenue: 'Licences in each venue', included: '1 included',
+      title: 'Work out your price', venuesTitle: 'Venues', venues: 'How many', venuesAria: 'Number of venues', perVenue: 'Licences in each venue', included: '1 included',
       ipad: 'Front terminals', kds: 'Kitchen screens', iphone: 'Waiter devices', kiosk: 'Kiosks',
       modsTitle: 'Modules', mods: { site: 'Ordering site', motivation: 'Team motivation', shifts: 'Shifts and pay', ips: 'IPS QR payments', terminal: 'Bank terminal', telegram: 'Report in Telegram' }, perCompany: 'per company',
       withShifts: 'with shifts and pay', sitePlus: '+ 3% of the orders from the site',
@@ -695,7 +695,7 @@ const PRICING = {
       ['Когда окупается мотивация команды?', 'Когда официанты продают больше. Пример: четыре официанта продают по одному десерту за 600 RSD больше в каждую смену — за месяц это больше 50 000 RSD выручки, а модуль стоит 3 000 RSD. Работает вместе со «Сменами и зарплатой»: призы попадают в зарплату.'],
     ],
     calc: {
-      title: 'Посчитайте цену', venuesTitle: 'Заведения', venues: 'Заведений', perVenue: 'Лицензии в каждом заведении', included: '1 в цене',
+      title: 'Посчитайте цену', venuesTitle: 'Заведения', venues: 'Сколько', venuesAria: 'Число заведений', perVenue: 'Лицензии в каждом заведении', included: '1 в цене',
       ipad: 'Фронтов', kds: 'Экранов кухни', iphone: 'Устройств официантов', kiosk: 'Киосков',
       modsTitle: 'Модули', mods: { site: 'Сайт заказов', motivation: 'Мотивация команды', shifts: 'Смены и зарплата', ips: 'Оплата по QR (IPS)', terminal: 'Банковский терминал', telegram: 'Отчёт в Telegram' }, perCompany: 'на компанию',
       withShifts: 'со сменами и зарплатой', sitePlus: '+ 3% от заказов с сайта',
