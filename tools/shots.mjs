@@ -15,7 +15,7 @@
 // and writes to OUT= instead, to look at); build.mjs puts them on the pages (SHOTS there).
 // --store (15 November: the App Store's screenshots of RUVO, the staff's app ac.ruvo.pos): the front's, the kitchen's,
 // the waiter's and the owner's screens at the sizes App Store Connect takes — the iPad Pro 13″ on its side, 1376×1032
-// points at 2× (2752×2064), the iPhone 6.9″, 440×956 at 3× (1320×2868) —, light, from the app's own demo build as it is
+// points at 2× (2752×2064), the iPhone 6.3″, 402×874 at 3× (1206×2622) —, light, from the app's own demo build as it is
 // now (DEMO= — ../ruvo/app/dist/demo, made by its build.mjs), as .png in OUT= (tools/.store/<lang>/).
 //   node tools/shots.mjs --store [--langs=en] [--only=floor]
 import { chromium } from '/opt/npm-tools/node_modules/playwright/index.mjs';
@@ -45,7 +45,9 @@ const CLOCK = new Date('2026-10-14T21:41:00+02:00');
 const DEV = {
   pad: STORE ? { size: { width: 1376, height: 1032 }, top: 24, bottom: 20, scale: 2 } : { size: { width: 1210, height: 834 }, top: 24, bottom: 20 },
   port: { size: { width: 834, height: 1210 }, top: 24, bottom: 20 },
-  phone: { size: { width: 440, height: 956 }, top: 62, bottom: 34 },
+  // (24 December: App Store Connect's iPhone slot is now «iPhone с Dynamic Island (средний дисплей)» — 6.1″/6.3″ only,
+  // 1206 × 2622 or 1179 × 2556; the 6.9″ 1320 × 2868 refused) the store's iPhone a 6.3″, 402 × 874 at 3×
+  phone: STORE ? { size: { width: 402, height: 874 }, top: 62, bottom: 34 } : { size: { width: 440, height: 956 }, top: 62, bottom: 34 },
   // the demo's start page draws two more (app/src/ui/demo-art.jsx): the back office on a laptop and the pickup board on
   // a screen over the counter — no status bar on either
   lap: { size: { width: 1440, height: 900 }, top: 0, bottom: 0, bare: true },
